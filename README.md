@@ -2,6 +2,10 @@
 
 > npm 包名：`@bigbo12138/dsh-feishu-bot`（配置里插件行的 `name:` 也必须写这个名字）。
 > 仓库目录名 / 历史文档里的 `dsh-feishu-bot` 指同一个插件。
+>
+> **⚠️ 从旧包名 `@zyfgood/dsh-feishu-bot` 升级？** 仓库已迁移到 `Bigbo12138`，包名随之改为
+> `@bigbo12138/dsh-feishu-bot`。如果你在 profile 里按旧名安装过，请先卸载再按新名重装，
+> 否则启动时找不到插件（详见 [0. 从旧包名升级](#0-从旧包名升级)）。
 
 DeepSeek Harness（DSH）插件：**绑定飞书（Feishu / Lark）机器人并互动**。
 
@@ -89,6 +93,7 @@ binding succeeded.
 ## 目录
 
 - [快速开始](#快速开始)
+- [0. 从旧包名升级](#0-从旧包名升级)
 - [一、飞书开放平台：创建并配置机器人](#一飞书开放平台创建并配置机器人)
 - [二、安装插件并加载](#二安装插件并加载)
 - [三、配置项](#三配置项)
@@ -109,6 +114,37 @@ binding succeeded.
 
 > 飞书开放平台侧有一个关键开关：**事件与回调 → 订阅方式 = 「使用长连接接收事件/回调」**
 > （长连接模式无需配置请求地址）。若当前是回调 URL 模式，请切换为长连接，否则消息事件不会推过来。
+
+---
+
+## 0. 从旧包名升级
+
+仓库已从 `zyfgood/dsh-feishu-bot` 迁移到 [`Bigbo12138/dsh-feishu-bot`](https://github.com/Bigbo12138/dsh-feishu-bot)，
+npm 包名同步由 `@zyfgood/dsh-feishu-bot` 改为 **`@bigbo12138/dsh-feishu-bot`**（npm scope 必须全小写）。
+
+dsh 按 profile 里插件行的 `name:` 去 `node_modules` 查找插件入口，**名字必须与 `package.json` 的 `name` 完全一致**。
+沿用旧名会出现启动时报“插件找不到”或静默不加载（机器人直接不工作）。
+
+**已按旧名安装过的，按下面步骤重装：**
+
+```bash
+# 1) 卸载旧包名
+dsh plugin --profile <profile名> remove @zyfgood/dsh-feishu-bot
+
+# 2) 按新包名重新安装（GitHub 直装，会自动把新 name 写进 profile）
+dsh plugin --profile <profile名> add "github:Bigbo12138/dsh-feishu-bot#main&path:/"
+```
+
+**手动在 `cordis.patch.yml` 里挂载过的**，只需改那一行 `name:` 并确保包已放进新路径：
+
+```yaml
+- id: feishu-bot
+  name: '@bigbo12138/dsh-feishu-bot'
+```
+
+同时把插件目录放到 `node_modules/@bigbo12138/dsh-feishu-bot/`（可用 `npm install github:Bigbo12138/dsh-feishu-bot`）。
+
+> 在飞书开放平台侧无需任何改动：`appId` / `appSecret`、事件订阅、权限配置都保持不变。
 
 ---
 
@@ -577,6 +613,17 @@ npm install          # 安装依赖；@deepseek-ai/* 已钉在 0.2.0-rc.2 作为
 npm run build                    # tsc 构建到 lib/
 npm test                         # 冒烟测试（mock 上下文跑通核心链路，无需真实飞书凭证）
 ```
+
+> **仅使用插件无需执行 `npm install`**：仓库里的 `lib/` 已是构建产物，`dependencies` 只有公开包
+> `@larksuiteoapi/node-sdk`，其余 `@deepseek-ai/*` 均由宿主 DSH 在运行期提供。
+>
+> **开发/二次修改时**：`devDependencies` 里的 `@deepseek-ai/*`（cordis、dsh-agent、dsh-llm、
+> dsh-session、dsh-tools、schemastery）用于离线类型检查，**通常不在公共 npm 源上**。
+> 若 `npm install` 报 `E404` / 401，说明当前环境访问不到它们的 registry，可选：
+>
+> - 在能访问该源的机器/私有源环境里安装后再构建；
+> - 或跳过 dev 依赖：`npm install --omit=dev`（此时 `npm run build` 与 `npm test` 不可用，
+>   仅能直接使用已构建的 `lib/`）。
 
 > 运行期的 `@deepseek-ai/*` 由 DSH 提供（声明为 `peerDependencies`），devDependencies
 > 里钉的同一批包只用于离线类型检查。

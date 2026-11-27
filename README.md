@@ -1,6 +1,6 @@
-# @zyfgood/dsh-feishu-bot
+# @bigbo12138/dsh-feishu-bot
 
-> npm 包名：`@zyfgood/dsh-feishu-bot`（配置里插件行的 `name:` 也必须写这个名字）。
+> npm 包名：`@bigbo12138/dsh-feishu-bot`（配置里插件行的 `name:` 也必须写这个名字）。
 > 仓库目录名 / 历史文档里的 `dsh-feishu-bot` 指同一个插件。
 
 DeepSeek Harness（DSH）插件：**绑定飞书（Feishu / Lark）机器人并互动**。
@@ -29,7 +29,7 @@ DeepSeek Harness（DSH）插件：**绑定飞书（Feishu / Lark）机器人并�
 
 ## English Summary
 
-**@zyfgood/dsh-feishu-bot** bridges a [Feishu / Lark](https://open.feishu.cn/) bot into
+**@bigbo12138/dsh-feishu-bot** bridges a [Feishu / Lark](https://open.feishu.cn/) bot into
 DeepSeek Harness (DSH). Talk to your DSH agent from Feishu on your phone — no
 public callback URL needed (official WebSocket long connection, auto-reconnect).
 
@@ -71,9 +71,9 @@ public callback URL needed (official WebSocket long connection, auto-reconnect).
 
 ```bash
 # Git channel (repo root is the plugin)
-dsh plugin --profile web add "github:zyfgood/dsh-feishu-bot#main&path:/"
+dsh plugin --profile web add "github:Bigbo12138/dsh-feishu-bot#main&path:/"
 # npm channel (published package)
-dsh plugin --profile web add @zyfgood/dsh-feishu-bot
+dsh plugin --profile web add @bigbo12138/dsh-feishu-bot
 ```
 
 Then create a self-built Feishu app (see the Chinese sections below for the
@@ -147,9 +147,9 @@ binding succeeded.
 > export FEISHU_APP_ID=cli_xxx
 > export FEISHU_APP_SECRET=xxx
 >
-> dsh plugin --profile web add "github:zyfgood/dsh-feishu-bot#main&path:/"
+> dsh plugin --profile web add "github:Bigbo12138/dsh-feishu-bot#main&path:/"
 > # 或 npm 渠道（npm 上已发布）：
-> # dsh plugin --profile web add @zyfgood/dsh-feishu-bot
+> # dsh plugin --profile web add @bigbo12138/dsh-feishu-bot
 > ```
 >
 > 包内自带 `cordis.patch.yml`（`dsh.bundle.patch`），CLI 安装时自动挂载，
@@ -159,7 +159,7 @@ binding succeeded.
 >
 > **DeepSeek Harness Desktop 用户**：把上面的 `--profile web` 换成 `--profile desktop`
 > 即可（桌面版的 profile 名为 `desktop`），例如
-> `dsh plugin --profile desktop add @zyfgood/dsh-feishu-bot`。
+> `dsh plugin --profile desktop add @bigbo12138/dsh-feishu-bot`。
 
 ### 2.1 把插件放进 profile 目录并安装依赖
 
@@ -170,7 +170,7 @@ DSH 的 profile 位于 Harness 家目录（`$DSH_HOME`，默认 `~/.dsh`）下�
 
 ```bash
 cd ~/.dsh/profiles/web
-npm install @zyfgood/dsh-feishu-bot     # 或 pnpm add @zyfgood/dsh-feishu-bot
+npm install @bigbo12138/dsh-feishu-bot     # 或 pnpm add @bigbo12138/dsh-feishu-bot
 ```
 
 npm 包内已包含编译好的 `lib/`（无需 `npm run build`）、`cordis.patch.yml`
@@ -201,7 +201,7 @@ pnpm add ./dsh-feishu-bot
 
 ```yaml
 - id: feishu-bot
-  name: '@zyfgood/dsh-feishu-bot'
+  name: '@bigbo12138/dsh-feishu-bot'
   config:
     appId: 'env:FEISHU_APP_ID'
     appSecret: 'env:FEISHU_APP_SECRET'
@@ -321,7 +321,7 @@ provider adapter 声明（DeepSeek 官方：`off`/`low`/`high`/`max`，默认
 
   ```yaml
   - id: feishu-bot
-    name: '@zyfgood/dsh-feishu-bot'
+    name: '@bigbo12138/dsh-feishu-bot'
     config:
       appId: 'env:FEISHU_APP_ID'
       appSecret: 'env:FEISHU_APP_SECRET'

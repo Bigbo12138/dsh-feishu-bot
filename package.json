@@ -1,5 +1,5 @@
 {
-  "name": "@zyfgood/dsh-feishu-bot",
+  "name": "@bigbo12138/dsh-feishu-bot",
   "version": "0.10.0",
   "description": "DeepSeek Harness 插件：绑定飞书（Feishu/Lark）机器人并互动 — WebSocket 长连接接收消息、LLM/Agent 自动回复、模型可调用 feishu_* 工具；飞书远程审批（飞书优先+限时交接）与问答双通道",
   "type": "module",
@@ -64,11 +64,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/zyfgood/dsh-feishu-bot.git"
+    "url": "https://github.com/Bigbo12138/dsh-feishu-bot.git"
   },
-  "homepage": "https://github.com/zyfgood/dsh-feishu-bot#readme",
+  "homepage": "https://github.com/Bigbo12138/dsh-feishu-bot#readme",
   "bugs": {
-    "url": "https://github.com/zyfgood/dsh-feishu-bot/issues"
+    "url": "https://github.com/Bigbo12138/dsh-feishu-bot/issues"
   },
   "dsh": {
     "bundle": {
